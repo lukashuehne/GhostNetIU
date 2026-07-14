@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+  <title>Geisternetz melden</title>
+</h:head>
+
+<h:body>
+
+  <h1>Geisternetz melden</h1>
+
+  <h:outputText value="#{geisterNetzBean.meldung}"
+                rendered="#{not empty geisterNetzBean.meldung}"
+                style="font-weight:bold;" />
+
+  <h2>Geisternetz erfassen</h2>
+
+  <h:form>
+    <h:panelGrid columns="3">
+
+      <h:outputLabel for="gpsStandort" value="GPS Standort:" />
+      <h:inputText id="gpsStandort"
+                   value="#{geisterNetzBean.gpsStandort}"
+                   required="true"
+                   label="GPS Standort" />
+      <h:message for="gpsStandort" />
+
+      <h:outputLabel for="geschaetzteGroesse" value="Geschätzte Größe:" />
+      <h:inputText id="geschaetzteGroesse"
+                   value="#{geisterNetzBean.geschaetzteGroesse}"
+                   required="true"
+                   label="Geschätzte Größe" />
+      <h:message for="geschaetzteGroesse" />
+
+      <h:outputLabel for="name" value="Name:" />
+      <h:inputText id="name"
+                   value="#{geisterNetzBean.name}"
+                   required="true"
+                   label="Name" />
+      <h:message for="name" />
+
+      <h:outputLabel for="telefonNummer" value="Telefon Nummer:" />
+      <h:inputText id="telefonNummer"
+                   value="#{geisterNetzBean.telefonNummer}"
+                   required="false"
+                   label="Telefon Nummer" />
+      <h:message for="telefonNummer" />
+
+      <h:outputLabel for="anonym" value="Anonym melden:" />
+      <h:selectBooleanCheckbox id="anonym"
+                               value="#{geisterNetzBean.anonym}" />
+      <h:outputText value="" />
+
+    </h:panelGrid>
+
+    <h:commandButton value="Geisternetz melden"
+                     action="#{geisterNetzBean.geisterNetzMelden()}" />
+  </h:form>
+
+  <h2>Navigation</h2>
+
+  <h:form>
+    <h:panelGrid columns="2">
+      <h:commandButton value="Startseite" action="index" />
+      <h:commandButton value="Geisternetz bergen" action="netz-bergen" />
+    </h:panelGrid>
+  </h:form>
+
+</h:body>
+
+</html>
